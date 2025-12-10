@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mempertimbangkan Konsekuensi dari Keputusan Teknis</title>
+  <meta name="description" content="Materi: Mempertimbangkan Konsekuensi dari Keputusan Teknis - ringkas, contoh kasus, langkah-langkah, dan tips." />
+  <style>
+    :root{
+      --bg:#0f1724; /* dark slate */
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#7dd3fc; /* light cyan */
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1000px;
+      --radius:14px;
+      --fw-heading:700;
+      --fw-regular:400;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,var(--bg) 0%, #071023 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:18px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap:24px;
+    }
+    header.hero{
+      grid-column:1 / -1;
+      display:flex;
+      align-items:center;
+      gap:18px;
+    }
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#04203a;font-size:22px;
+      box-shadow: 0 6px 18px rgba(96,165,250,0.12);
+    }
+    h1{margin:0;font-size:20px;font-weight:800}
+    p.lead{margin:0;color:var(--muted)}
+    nav.toc{
+      background:var(--card);
+      border-radius:12px;padding:16px;min-height:280px;
+    }
+    nav.toc h3{font-size:14px;margin:0 0 12px 0}
+    nav.toc ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    nav.toc a{color:var(--accent);text-decoration:none;font-weight:600}
+    nav.toc a.small{color:var(--muted);font-weight:500;font-size:14px}
+
+    main.content{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:20px;min-height:360px;overflow:auto;
+    }
+    section{margin-bottom:22px;padding-bottom:8px;border-bottom:1px dashed rgba(255,255,255,0.02)}
+    section h2{margin:0 0 8px 0;font-size:18px}
+    section p{color:var(--muted);margin:0 0 12px 0}
+
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--accent);font-weight:700;font-size:13px}
+
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .card{background:rgba(255,255,255,0.02);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+    .muted{color:var(--muted)}
+
+    pre{background:#04122a;padding:12px;border-radius:8px;overflow:auto;color:#cfeefe;font-size:13px}
+    code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", "Courier New", monospace}
+
+    .examples li{margin-bottom:8px}
+    footer{grid-column:1 / -1;margin-top:4px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr;}
+      nav.toc{order:2}
+      main.content{order:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header class="hero">
+      <div class="logo">MT</div>
+      <div>
+        <h1>Mempertimbangkan Konsekuensi dari Keputusan Teknis</h1>
+        <p class="lead">Ringkasan, contoh kasus, langkah-langkah, dan checklist praktik terbaik.</p>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="Daftar isi">
+      <h3>Daftar Isi</h3>
+      <ul>
+        <li><a href="#definisi">1. Pengertian</a></li>
+        <li><a href="#jenis">2. Jenis Konsekuensi</a></li>
+        <li><a class="small" href="#langkah">3. Langkah-langkah</a></li>
+        <li><a href="#kasus">4. Contoh Kasus</a></li>
+        <li><a href="#kesimpulan">5. Kesimpulan & Tips</a></li>
+        <li><a href="#checklist">Checklist Praktis</a></li>
+      </ul>
+    </nav>
+
+    <main class="content" id="main">
+
+      <section id="definisi">
+        <h2>1. Pengertian</h2>
+        <p>Keputusan teknis adalah keputusan yang diambil saat merancang, membangun, atau mengoperasikan sistem teknologi. Mempertimbangkan konsekuensi berarti menilai dampak — langsung dan jangka panjang — dari keputusan tersebut terhadap performa, biaya, pengguna, etika, dan lingkungan.</p>
+      </section>
+
+      <section id="jenis">
+        <h2>2. Jenis Konsekuensi yang Harus Dipertimbangkan</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Teknis</h3>
+            <p class="muted">Performa, stabilitas, kualitas, skalabilitas, dan keamanan.</p>
+            <ul class="examples muted">
+              <li>Algoritma tidak efisien → lambat.</li>
+              <li>Pilih library tak terawat → risiko bug/kerentanan.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Ekonomi</h3>
+            <p class="muted">Biaya pengembangan, pemeliharaan, lisensi, dan technical debt.</p>
+            <ul class="examples muted">
+              <li>Solusi premium → biaya awal tinggi, stabilitas lebih baik.</li>
+              <li>Open-source → biaya lisensi rendah, perlu tenaga ahli.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Sosial</h3>
+            <p class="muted">Dampak terhadap pengguna dan masyarakat.</p>
+            <ul class="examples muted">
+              <li>Antarmuka rumit → pengalaman pengguna buruk.</li>
+              <li>Kebocoran data → hilangnya kepercayaan.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Etis & Lingkungan</h3>
+            <p class="muted">Pertimbangan moral, keberlanjutan, dan jejak lingkungan.</p>
+            <ul class="examples muted">
+              <li>Pengumpulan data yang berlebihan → pelanggaran privasi.</li>
+              <li>Data center boros energi → jejak karbon meningkat.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="langkah">
+        <h2>3. Langkah-langkah Mempertimbangkan Konsekuensi</h2>
+        <ol>
+          <li><strong>Identifikasi masalah</strong> — Tentukan tujuan keputusan.</li>
+          <li><strong>Kumpulkan opsi</strong> — Buat beberapa alternatif solusi.</li>
+          <li><strong>Analisis dampak</strong> — Tinjau aspek teknis, biaya, sosial, etika, lingkungan.</li>
+          <li><strong>Trade-off</strong> — Bandingkan kelebihan dan kekurangan tiap opsi.</li>
+          <li><strong>Libatkan pemangku kepentingan</strong> — Diskusi dengan tim/ pengguna/ahli.</li>
+          <li><strong>Evaluasi risiko</strong> — Kemungkinan kegagalan dan mitigasinya.</li>
+          <li><strong>Ambil keputusan & dokumentasikan</strong> — Catat alasan untuk audit di masa depan.</li>
+          <li><strong>Review berkala</strong> — Teknologi berubah; keputusan perlu dievaluasi ulang.</li>
+        </ol>
+      </section>
+
+      <section id="kasus">
+        <h2>4. Contoh Kasus</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Contoh 1 — Memilih Database</h3>
+            <p class="muted">MySQL vs MongoDB</p>
+            <ul class="muted">
+              <li>Teknis: MySQL cocok data terstruktur; MongoDB fleksibel.</li>
+              <li>Ekonomi: biaya hosting & tenaga ahli.</li>
+              <li>Keamanan & pemeliharaan: patching, backup, skema.</li>
+            </ul>
+            <p class="muted"><strong>Keputusan</strong>: Pilih MySQL bila data terstruktur adalah kebutuhan utama.</p>
+          </div>
+
+          <div class="card">
+            <h3>Contoh 2 — Fitur Lokasi</h3>
+            <p class="muted">Menambahkan pelacakan lokasi pengguna</p>
+            <ul class="muted">
+              <li>Etis: pastikan izin dan transparansi.</li>
+              <li>Teknis: integrasi API lokasi, beban server lebih besar.</li>
+              <li>Keamanan: proteksi data lokasi sensitif.</li>
+            </ul>
+            <p class="muted"><strong>Solusi</strong>: Aktifkan dengan opsi izin jelas dan fitur nonaktif.</p>
+          </div>
+
+          <div class="card">
+            <h3>Contoh 3 — Pilih Server</h3>
+            <p class="muted">Server murah vs premium</p>
+            <ul class="muted">
+              <li>Server murah → risiko downtime, performa rendah.</li>
+              <li>Server premium → biaya lebih besar, stabilitas tinggi.</li>
+            </ul>
+            <p class="muted"><strong>Keputusan</strong>: Untuk aplikasi kritis, pilih stabilitas (premium).</p>
+          </div>
+
+          <div class="card">
+            <h3>Contoh singkat kode: checklist analisis</h3>
+            <pre><code>// Pseudocode checklist sederhana
+checklist = ["Performa","Biaya","Keamanan","Privasi","Lingkungan","Risiko"]
+for item in checklist:
+  evaluate(item)
+  score[item] = assessImpactAndLikelihood(item)
+// Pilih opsi dengan skor terbaik setelah trade-off
+</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2>Checklist Praktis sebelum Mengambil Keputusan</h2>
+        <ul>
+          <li>Apakah tujuan teknisnya jelas?</li>
+          <li>Opsi alternatif sudah dibandingkan?</li>
+          <li>Skalabilitas jangka panjang telah diperhitungkan?</li>
+          <li>Apa risiko keamanan dan bagaimana mitigasinya?</li>
+          <li>Apakah ada implikasi privasi atau etika?</li>
+          <li>Apakah biaya total (TCO) dan maintenance dipahami?</li>
+          <li>Sudahkah melibatkan pemangku kepentingan terkait?</li>
+        </ul>
+      </section>
+
+      <section id="kesimpulan">
+        <h2>5. Kesimpulan & Tips</h2>
+        <p class="muted">Keputusan teknis harus melihat lebih jauh dari sekedar fungsi yang dihasilkan. Pertimbangkan efek pada manusia, biaya, lingkungan, dan masa depan sistem. Dokumentasi dan review berkala mengurangi technical debt dan membantu adaptasi ketika kebutuhan berubah.</p>
+
+        <p class="muted"><strong>Tips singkat:</strong> buat prototype kecil, lakukan uji coba (pilot), minta feedback pengguna, dan catat alasan keputusan secara singkat (decision log).</p>
+      </section>
+
+      <footer>
+        <div class="muted">Diproduksi otomatis — Materi pendidikan</div>
+        <div class="muted">Versi: 1.0</div>
+      </footer>
+
+    </main>
+
+  </div>
+</body>
+</html>

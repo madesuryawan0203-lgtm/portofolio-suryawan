@@ -1,0 +1,131 @@
+
+
+/* === GLOBAL STYLE === */
+body{
+  font-family:Arial, sans-serif;
+  background:#0f1d2e;
+  color:white;
+  margin:0;
+  padding:20px;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  background:#15263c;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 0 18px rgba(0,0,0,0.35);
+}
+
+/* HEADINGS */
+h1, h2, h3{
+  color:#7fc8ff;
+  margin-top:0;
+}
+
+h1{
+  font-size:26px;
+  font-weight:700;
+}
+
+h2{
+  font-size:22px;
+  margin-bottom:10px;
+}
+
+h3{
+  font-size:18px;
+}
+
+/* TABLE OF CONTENTS */
+.toc{
+  background:#0b1623;
+  padding:18px;
+  border-radius:10px;
+  margin-bottom:25px;
+  border:1px solid #1e3147;
+}
+
+.toc h3{
+  margin-top:0;
+  color:#7fc8ff;
+}
+
+.toc a{
+  color:#7fc8ff;
+  text-decoration:none;
+  font-weight:bold;
+  display:block;
+  margin:6px 0;
+  transition:0.2s;
+}
+
+.toc a:hover{
+  color:#aee0ff;
+  transform:translateX(4px);
+}
+
+/* CONTENT SECTIONS */
+section{
+  margin-bottom:35px;
+  border-bottom:1px solid #22364c;
+  padding-bottom:20px;
+}
+
+section p, li{
+  color:#d7e5f4;
+  line-height:1.6;
+}
+
+ul, ol{
+  padding-left:20px;
+}
+
+/* CARDS / BLOCK HIGHLIGHTS */
+.card{
+  background:#0b1623;
+  border:1px solid #23374f;
+  padding:14px;
+  border-radius:10px;
+  margin-bottom:15px;
+}
+
+/* BACK BUTTON */
+.back{
+  display:inline-block;
+  margin-top:12px;
+  padding:10px 16px;
+  background:#7fc8ff;
+  color:#001726;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.2s;
+}
+
+.back:hover{
+  background:#aee0ff;
+}
+
+/* BACK TO TOP BUTTON */
+.back-top{
+  float:right;
+  margin-top:12px;
+  padding:10px 16px;
+  background:#7fc8ff;
+  color:#001726;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  transition:0.2s;
+}
+
+.back-top:hover{
+  background:#aee0ff;
+}
+
+/* SMOOTH SCROLL */
+html{
+  scroll-behavior:smooth;
+}
